@@ -1,0 +1,920 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Lista filmów</title>
+<style>
+body {
+    font-family: system-ui, sans-serif;
+    background:#0f0f0f;
+    color:#eee;
+    margin:40px;
+}
+h1 { margin-bottom:30px }
+.movie {
+    display:flex;
+    gap:20px;
+    margin-bottom:30px;
+    background:#1a1a1a;
+    padding:15px;
+    border-radius:10px;
+}
+.movie img {
+    width:160px;
+    border-radius:8px;
+}
+div.dir {
+     color: #58bae0 !important;
+}
+.info h2 {
+    margin:0;
+}
+.info h2 span {
+    font-weight:normal;
+    color:#aaa;
+}
+.orig {
+    font-style:italic;
+    font-weight: bold;
+    font-variant: small-caps;
+    color:#e08c58;
+    margin-bottom:6px;
+}
+.meta, .dir {
+    font-size:0.9em;
+    color:#ccc;
+    margin-bottom:6px;
+}
+p {
+    margin-top:10px;
+    line-height:1.4;
+}
+#searchInput {
+
+    width: 25%;
+    padding: 12px 16px;
+    font-size: 16px;
+
+    border: none;
+    outline: none;
+
+    background-color: #1e1e1e;
+    color: #ffffff;
+
+    border-bottom: 1px solid #333;
+    border-radius:5px;
+
+
+
+}
+
+/* placeholder */
+#searchInput::placeholder {
+    color: #888;
+}
+
+/* focus (kliknięcie) */
+#searchInput:focus {
+    background-color: #252525;
+    border-bottom: 1px solid #555;
+}
+
+#filterfish {
+      position: sticky;
+      top: 0;
+      background:#0f0f0f;
+      width: 100%;
+      z-index: 1000; /* żeby był nad resztą */
+}
+
+</style>
+<script src="script.js"></script>
+</head>
+<body>
+
+<h1>🎬 Filmy polskie (51)</h1>
+<div id="filterfish">
+     <input type="text" id="searchInput" placeholder="Szukaj..." onkeyup="filterDivs()">
+     <span id="filtercount">Licznik</span>
+</div>
+
+    <div class="movie">
+        <img src="posters/008ebe95cfda1c56c2d1b50d29be5b7a.jpg" loading="lazy">
+        <div class="info">
+            <h2>Avalon <span>(2001)</span></h2>
+            <div class="orig">Avalon</div>
+            <div class="meta">
+                ⏱ 106 min |
+
+                🎭 Akcja, Sci-Fi
+            </div>
+            <div class="dir">🎬 押井守</div>
+            <p>"Ci, co nie wrócili" to ofiary Avalonu - gry wojennej, która zawładnęła światem w bliskiej przyszłości. Adrenalina dostarczana przez komputer staje się dla nich nałogiem. Gracze łączą się w partie - zespoły, zarabiając w ten sposób na życie. W inny sposób działa Ash (Małgorzata Foremniak). Jest samotnym wojownikiem. Krąży stale między dwoma wymiarami: wirtualnym i rzeczywistym. Żyje samotnie, jej jedynym kompanem jest pies. Dowiaduje się, że jej kochanek Murphy (Jerzy Gudejko) "nie powrócił". Podobnie jak Ash, od zawsze chciał zostać mistrzem Avalonu i dostać się do "Wszechświata Special A", który dostarcza graczom niezapomnianych przeżyć. Nie podołał jednak jednemu z wyzwań, a przegrana zamieniła go w człowieka-roślinę. Czy tak samo będzie z piękną Ash?</p>
+            <div class="dir">Obsada: Małgorzata Foremniak, Władysław Kowalski, Jerzy Gudejko</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/49f9bcbd02a12cb92ff809d11fa47d16.jpg" loading="lazy">
+        <div class="info">
+            <h2>Chłopaki nie płaczą <span>(2000)</span></h2>
+            <div class="orig">Chłopaki nie płaczą</div>
+            <div class="meta">
+                ⏱ 103 min |
+
+                🎭 Komedia, Kryminał
+            </div>
+            <div class="dir">🎬 Olaf Lubaszenko</div>
+            <p>Kuba Brenner, młody skrzypek, przypadkowo wplątuje się w gangsterskie porachunki. Zgadza się pomóc Oskarowi, nieśmiałemu i zakompleksionemu przyjacielowi, w skorzystaniu z usług agencji towarzyskiej. Po upojnym wieczorze spędzonym z dwiema dziewczynami w mieszkaniu wujka Oskara okazuje się, że chłopcy są niewypłacalni. Opiekun dziewczyn zabiera więc figurkę z kolekcji wuja. Chłopcy postanawiają ją odzyskać. Kuba zastawia skrzypce w lombardzie i udaje się do agencji, by wykupić cenny przedmiot.</p>
+            <div class="dir">Obsada: Maciej Stuhr, Cezary Pazura, Michał Milowicz</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/ba048f2f91c67014b20f7a7922d14286.jpg" loading="lazy">
+        <div class="info">
+            <h2>Chłopi <span>(2023)</span></h2>
+            <div class="orig">Chłopi</div>
+            <div class="meta">
+                ⏱ 115 min |
+
+                🎭 Animacja, Historyczny, Dramat
+            </div>
+            <div class="dir">🎬 Hugh Welchman, DK Welchman</div>
+            <p>Na tle zmieniających się pór roku i sezonowych prac polowych rozgrywają się losy rodziny Borynów i pięknej, tajemniczej Jagny. To właśnie kobiety, w szczególności tragiczna postać Jagny, znajdą się w sercu fabuły. Unikalny mikroświat wiejskiej wspólnoty stanie się pretekstem do opowiedzenia uniwersalnej i niesamowicie aktualnej historii. Historii o tragicznej miłości i życiu w małej społeczności, gdzie reguły i brutalne zasady gry wyznaczają każdemu określone miejsce w grupie, a wyjście poza ciasne ramy grozi upokorzeniem i odrzuceniem.</p>
+            <div class="dir">Obsada: Kamila Urzędowska, Robert Gulaczyk, Mirosław Baka</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/9a74e6890ec97a8b5298ab35ba32f005.jpg" loading="lazy">
+        <div class="info">
+            <h2>Ciało <span>(2003)</span></h2>
+            <div class="orig">Ciało</div>
+            <div class="meta">
+                ⏱ 94 min |
+
+                🎭 Komedia
+            </div>
+            <div class="dir">🎬 Tomasz Konecki, Andrzej Saramonowicz</div>
+            <p>Pewien człowiek znajduje w pociągu zwłoki. Boi się jednak powiadomić policję, ponieważ jest złodziejem, a do tego ma ze sobą sporo trefnego towaru. Zdesperowany postanawia podrzucić te zwłoki komuś innemu...</p>
+            <div class="dir">Obsada: Rafał Królikowski, Tomasz Karolak, Zbigniew Zamachowski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/c0afa1846da14c03cf3a7428fcea0668.jpg" loading="lazy">
+        <div class="info">
+            <h2>Czas surferów <span>(2005)</span></h2>
+            <div class="orig">Czas surferów</div>
+            <div class="meta">
+                ⏱ 82 min |
+
+                🎭 Komedia, Kryminał
+            </div>
+            <div class="dir">🎬 Jacek Gąsiorowski</div>
+            <p>Trzej młodzieńcy marzący o karierze przestępczej pomagają gangsterowi w zemście na byłym szefie. Jednak w planie krwawego odwetu wszystko idzie nie tak.</p>
+            <div class="dir">Obsada: Bogusław Linda, Marian Dziędziel, Zbigniew Zamachowski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/1102e87bf3be6fc1dfe88e7be67de00d.jpg" loading="lazy">
+        <div class="info">
+            <h2>Demony wojny wg Goi <span>(1998)</span></h2>
+            <div class="orig">Demony wojny wg Goi</div>
+            <div class="meta">
+                ⏱ 94 min |
+
+                🎭 Wojenny, Dramat
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Wojna w byłej Jugosławii dobiega kresu, ale sytuacja jest nadal napięta. W Bośni stacjonuje oddział majora Kellera, wchodzący w skład międzynarodowej misji pokojowej NATO. Dowództwo zakazuje wtrącania się w lokalne konflikty, ale major Keller ma inny pogląd na rolę sił pokojowych. Wraz ze swoimi żołnierzami udaremnia samosąd miejscowej ludności na milicjantach. Przełożeni nie pochwalają tego kroku. Do Bośni przylatuje z Polski major Kusz z rozkazem przejęcia dowództwa z rąk Kellera.</p>
+            <div class="dir">Obsada: Bogusław Linda, Zbigniew Zamachowski, Tadeusz Huk</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/b72fe9f9222c28c56fde1f5423ccce4f.jpg" loading="lazy">
+        <div class="info">
+            <h2>Dom zły <span>(2009)</span></h2>
+            <div class="orig">Dom zły</div>
+            <div class="meta">
+                ⏱ 105 min |
+
+                🎭 Thriller, Kryminał, Historyczny
+            </div>
+            <div class="dir">🎬 Wojtek Smarzowski</div>
+            <p>Pewnej deszczowej nocy Edward Środoń pojawia się przypadkowo w domu małżeństwa Dziabasów. Początkowa nieufność gospodarzy ustępuje miejsca tradycyjnej polskiej gościnności. Przybysz nie przypuszcza nawet, jak bardzo to spotkanie odmieni jego życie. Po kilku latach, w tym samym domu ekipa śledcza rozpoczyna dochodzenie. W progu ponownie staje Edward Środoń. Tym razem jego wizyta nie jest przypadkowa – ma pomóc w rekonstrukcji tajemniczych zdarzeń sprzed czterech lat. Prowadzący śledztwo porucznik Mróz odkrywa, że rozwiązanie zagadki może być niebezpieczne nie tylko dla podejrzanego. Rozpoczyna się dramatyczny wyścig z czasem. Porucznik zostanie wciągnięty w niebezpieczną grę, której stawką jest odkrycie przerażającej prawdy, na ujawnieniu której nie wszystkim jednak zależy. Prawda? Nie ma takiej…</p>
+            <div class="dir">Obsada: Arkadiusz Jakubik, Marian Dziędziel, Bartłomiej Topa</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/7d4ca41804dda24b6c0ebb188bf0c69f.jpg" loading="lazy">
+        <div class="info">
+            <h2>Drogówka <span>(2013)</span></h2>
+            <div class="orig">Drogówka</div>
+            <div class="meta">
+                ⏱ 106 min |
+
+                🎭 Dramat, Kryminał
+            </div>
+            <div class="dir">🎬 Wojtek Smarzowski</div>
+            <p>Pracujący w stołecznej drogówce sierżant Ryszard Król zostaje oskarżony o zabójstwo kolegi. Mimo iż okoliczności świadczą przeciwko niemu, Król postanawia dowieść niewinności.</p>
+            <div class="dir">Obsada: Bartłomiej Topa, Arkadiusz Jakubik, Julia Kijowska</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/aebcab8301353862ae85c8ff43f13c81.jpg" loading="lazy">
+        <div class="info">
+            <h2>Dzień świra <span>(2002)</span></h2>
+            <div class="orig">Dzień świra</div>
+            <div class="meta">
+                ⏱ 89 min |
+
+                🎭 Komedia, Dramat
+            </div>
+            <div class="dir">🎬 Marek Koterski</div>
+            <p>Adaś Miauczyński, sfrustrowany inteligent-polonista niczym współczesna inkarnacja bohatera romantycznego cierpi za kraj i przeżywa jego absurdy. Dobija go chwila obecna, nieznośna powtarzalność codziennych czynności oraz nienawistny mu kontakt z drugim człowiekiem.</p>
+            <div class="dir">Obsada: Marek Kondrat, Janina Traczykówna, Andrzej Grabowski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/875111aaf4b1745f54dc822e7733cb5b.jpg" loading="lazy">
+        <div class="info">
+            <h2>Haker <span>(2002)</span></h2>
+            <div class="orig">Haker</div>
+            <div class="meta">
+                ⏱ 85 min |
+
+                🎭 Komedia, Akcja
+            </div>
+            <div class="dir">🎬 Janusz Zaorski</div>
+            <p>Marcin i Turbo są najlepszymi kumplami. Dzieli ich wszystko - charakter, sytuacja życiowa, pieniądze - łączy wspólna pasja: hakowanie. Robi to głównie Marcin, który marzy o studiach na MIT. Turbo ma skromniejsze ambicje: dziewczyny i pieniądze. Marcin kocha się skrycie w pięknej Laurze, koleżance z liceum. Niespełnione uczucie sprowadza na niego kłopoty i chłopak wylatuje ze szkoły. Co gorsza, na trop przyjaciół wpada skorumpowany oficer CBŚ, który postanawia wykorzystać ich umiejętności do swoich celów…</p>
+            <div class="dir">Obsada: Bartosz Obuchowicz, Kasia Smutniak, Piotr Miazga</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/a26d6a02a05d3e96cb26a31993b66aa7.jpg" loading="lazy">
+        <div class="info">
+            <h2>Jack Strong <span>(2014)</span></h2>
+            <div class="orig">Jack Strong</div>
+            <div class="meta">
+                ⏱ 127 min |
+
+                🎭 Dramat, Historyczny, Thriller
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Oparta na faktach opowieść o pułkowniku Ryszardzie Kuklińskim, który – będąc w samym środku systemu – samotnie podejmuje batalię przeciw Sowietom. Planując manewry Układu Warszawskiego, orientuje się, że Amerykanie odpowiedzą zmasowanym kontratakiem na terytorium Polski. Dzięki swojej determinacji, rozpoczyna wieloletnią, ryzykowną, wyczerpującą psychicznie współpracę z CIA. Odtąd życie jego i jego rodziny jest zagrożone, a jeden nieostrożny ruch może doprowadzić do tragedii.</p>
+            <div class="dir">Obsada: Marcin Dorociński, Maja Ostaszewska, Patrick Wilson</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/cf6b2c90ffbd1a9850a7f71d9c5d449c.jpg" loading="lazy">
+        <div class="info">
+            <h2>Karbala <span>(2015)</span></h2>
+            <div class="orig">Karbala</div>
+            <div class="meta">
+                ⏱ 137 min |
+
+                🎭 Wojenny, Dramat, Thriller
+            </div>
+            <div class="dir">🎬 Krzysztof Łukaszewicz</div>
+            <p>Podczas wojny w Zatoce Perskiej uwięzieni w ruinach ratusza w Karbali polscy i bułgarscy żołnierze toczą nierówną bitwę z przeważającymi siłami wroga.</p>
+            <div class="dir">Obsada: Bartłomiej Topa, Antoni Królikowski, Христо Шопов</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/84aa690ad0f36d919b23aaf2e4df0ad4.jpg" loading="lazy">
+        <div class="info">
+            <h2>Kariera Nikosia Dyzmy <span>(2002)</span></h2>
+            <div class="orig">Kariera Nikosia Dyzmy</div>
+            <div class="meta">
+                ⏱ 104 min |
+
+                🎭 Komedia
+            </div>
+            <div class="dir">🎬 Jacek Bromski</div>
+            <p>Tytułowy Nikoś Dyzma pracuje w zakładzie pogrzebowym, gdzie zajmuje się wygłaszaniem mów na pogrzebach. Pewnego dnia, zupełnie przez przypadek, na jego ręce trafia zaproszenie na bardzo wystawny bal. Nieświadomie obraża na nim jednego z ministrów, pozyskując przy tym przyjaźń wielu ważnych dygnitarzy. Dalsza kariera jest tylko kwestią czasu. Nikoś sprytnie to wykorzystuje posługując się swoim "intelektem" i "wrodzonym wdziękiem". Żeby tego było mało, zakochuje się...</p>
+            <div class="dir">Obsada: Cezary Pazura, Anna Przybylska, Andrzej Grabowski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/464390375fde148484752ae3129234ad.jpg" loading="lazy">
+        <div class="info">
+            <h2>Katyń <span>(2007)</span></h2>
+            <div class="orig">Katyń</div>
+            <div class="meta">
+                ⏱ 116 min |
+
+                🎭 Dramat, Historyczny, Wojenny
+            </div>
+            <div class="dir">🎬 Andrzej Wajda</div>
+            <p>Gdy 17 września 1939 roku armia radziecka wkroczyła do Polski, nieprzygotowana do walki na dwóch frontach armia II Rzeczpospolitej musiała ponieść klęskę. Wśród jeńców wojennych znalazło się kilkanaście tysięcy oficerów. Ich rodziny z utęsknieniem czekały na ich powrót. Nigdy on jednak nie nastąpił. Dzieło Andrzeja Wajdy ukazuje historie kobiet, które mimo upływu lat, ciągle czekały na powrót swych mężów, synów, braci i ojców, uwięzionych przez NKWD.</p>
+            <div class="dir">Obsada: Andrzej Chyra, Maja Ostaszewska, Artur Żmijewski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/e4fa113286df0b883d93d49e2be959c9.jpg" loading="lazy">
+        <div class="info">
+            <h2>Kiler <span>(1997)</span></h2>
+            <div class="orig">Kiler</div>
+            <div class="meta">
+                ⏱ 100 min |
+
+                🎭 Komedia, Akcja, Kryminał
+            </div>
+            <div class="dir">🎬 Juliusz Machulski</div>
+            <p>Jak pech to pech! Warszawski taksówkarz Jurek Kiler zostaje rozpoznany przez komisarza Rybę jako najniebezpieczniejszy płatny morderca i ląduje za kratkami. Z więzienia wyfruwa jeszcze szybciej, gdyż potrzebuje go - jako specjalistę od brudnej roboty - szef stołecznej mafii, Siara. Jak pech to pech! Każdy chce żyć, więc z gruntu uczciwy Kiler przyjmuje zlecenie na usunięcie niewygodnego wspólnika. Na wszelki wypadek przyjmuje kontrakt i na Siarę. Wystarczy jednak parę zręcznych ruchów, miła dziewczyna u boku i... Jak pech to pech! Jaki pech? Ta gotówka to samo szczęście w nieszczęściu.</p>
+            <div class="dir">Obsada: Cezary Pazura, Małgorzata Kożuchowska, Jerzy Stuhr</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/9aa19e48195dac1382d06c45da5e0a9e.jpg" loading="lazy">
+        <div class="info">
+            <h2>Kiler-ów 2-óch <span>(1999)</span></h2>
+            <div class="orig">Kiler-ów 2-óch</div>
+            <div class="meta">
+                ⏱ 113 min |
+
+                🎭 Komedia, Akcja, Kryminał
+            </div>
+            <div class="dir">🎬 Juliusz Machulski</div>
+            <p>Były taksówkarz, Jerzy Kiler, zakłada fundację charytatywną, wspomagającą budżet państwa. Staje się popularną postacią życia publicznego, przyjaźni się z Papieżem, Owsiakiem, Clintonem, grywa w tenisa z prezydentem. Tymczasem Siara nasyła na niego płatnego mordercę, Szakala. Z więzienia wychodzi senator Lipski. Rozpoczyna się pościg za Jerzy Kilerem.</p>
+            <div class="dir">Obsada: Cezary Pazura, Janusz Rewiński, Małgorzata Kożuchowska</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/70a73502a6fd7ebcd0951fd9fbb7cd28.jpg" loading="lazy">
+        <div class="info">
+            <h2>Konwój <span>(2017)</span></h2>
+            <div class="orig">Konwój</div>
+            <div class="meta">
+                ⏱ 87 min |
+
+                🎭 Thriller, Akcja, Kryminał
+            </div>
+            <div class="dir">🎬 Maciej Żak</div>
+            <p>W jednym z największych aresztów śledczych, kierowanym przez dyrektora Nowackiego, dochodzi do zabójstwa więźnia. Rozpoczyna się śledztwo. Na przesłuchanie zostaje wezwany sierżant Berg, jeden z uczestników konwoju sprzed dwóch lat, o którego przebiegu nikt nigdy nie chciał opowiadać, a który może mieć coś wspólnego z popełnioną zbrodnią. Konwój, dowodzony przez sierżanta Zawadę, transportował przestępcę o pseudonimie "Nauczyciel", oskarżonego o zamordowanie dwóch funkcjonariuszy służby więziennej i ich rodzin. Więzień został uznany za niepoczytalnego i skierowano go do szpitala psychiatrycznego. Nie wszyscy pogodzili się z takim scenariuszem...</p>
+            <div class="dir">Obsada: Robert Więckiewicz, Janusz Gajos, Przemysław Bluszcz</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/2660ba482ea7afc50fcf71383d829945.jpg" loading="lazy">
+        <div class="info">
+            <h2>Kroll <span>(1991)</span></h2>
+            <div class="orig">Kroll</div>
+            <div class="meta">
+                ⏱ 95 min |
+
+                🎭 Dramat, Akcja
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Marcin Kroll dezerteruje z jednostki wojskowej wyruszającej na poligon. Jego tropem wyrusza porucznik Arek, którego zadaniem jest sprowadzenie Krolla z powrotem do jednostki przed rozpoczęciem śledztwa. Kadra oficerska boi się skandalu: śledztwo mogłoby ujawnić okrutne stosunki panujące w jednostce, które doprowadziły kilku żołnierzy do samobójstwa.</p>
+            <div class="dir">Obsada: Olaf Lubaszenko, Bogusław Linda, Dariusz Kordek</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/97bf4c033d3330494a14536ba870c705.jpg" loading="lazy">
+        <div class="info">
+            <h2>Lejdis <span>(2008)</span></h2>
+            <div class="orig">Lejdis</div>
+            <div class="meta">
+                ⏱ 130 min |
+
+                🎭 Komedia
+            </div>
+            <div class="dir">🎬 Tomasz Konecki</div>
+            <p>Cztery bohaterki prowadzą bogate w niespodzianki życie. Ich przyjaźń sprawia, że łatwiej przebrnąć im przez pułapki zastawiane przez los.</p>
+            <div class="dir">Obsada: Izabela Kuna, Edyta Olszówka, Magdalena Różczka</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/d659af76c8c8ab9df240ca2441ccbb68.jpg" loading="lazy">
+        <div class="info">
+            <h2>Miasto 44 <span>(2014)</span></h2>
+            <div class="orig">Miasto 44</div>
+            <div class="meta">
+                ⏱ 126 min |
+
+                🎭 Dramat, Historyczny, Wojenny
+            </div>
+            <div class="dir">🎬 Jan Komasa</div>
+            <p>Rok 1944. Stefan opiekuje się rodziną po stracie ojca, oficera polskiej armii. Obiecuje matce, że nie przystąpi do ruchu oporu, ale - tak jak całe pokolenie warszawskiej młodzieży wychowane pod okrutną nazistowską okupacją - musi walczyć.</p>
+            <div class="dir">Obsada: Józef Pawłowski, Zofia Wichłacz, Anna Próchniak</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/c28b0a46875a9f3c8dc731c331fa8d93.jpg" loading="lazy">
+        <div class="info">
+            <h2>Miś <span>(1981)</span></h2>
+            <div class="orig">Miś</div>
+            <div class="meta">
+                ⏱ 111 min |
+
+                🎭 Komedia
+            </div>
+            <div class="dir">🎬 Stanisław Bareja</div>
+            <p>Prezes klubu sportowego "Tęcza", Ryszard Ochódzki zwany Misiem, ma wyjechać do Londynu. Zostaje jednak zatrzymany, bo z jego paszportu wyrwano kilka kartek. Ochódzki podejrzewa żonę Irenę, która chciała uniemożliwić, a przynajmniej opóźnić jego wyjazd i dotrzeć do Londynu przed nim. Małżonkowie założyli bowiem przed laty konto w jednym z londyńskich banków. Odejście Ireny zmusiło ich do podzielenia posiadanych dóbr. Pieniędzmi zdeponowanymi za granicą żadne z nich nie chce się jednak dzielić z drugą stroną. Całą sumę zagarnie więc ten, kto pierwszy dotrze nad Tamizę. Ochódzki nie poddaje się jednak łatwo i usiłuje wszelkimi sposobami udaremnić plan małżonki, a jednocześnie zdobyć dla siebie inny paszport.</p>
+            <div class="dir">Obsada: Stanisław Tym, Barbara Burska, Christine Paul-Podlasky</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/bc811387e8f59e4837fe9018427b16db.jpg" loading="lazy">
+        <div class="info">
+            <h2>Młode Wilki <span>(1996)</span></h2>
+            <div class="orig">Młode Wilki</div>
+            <div class="meta">
+                ⏱ 95 min |
+
+                🎭 Akcja, Kryminał
+            </div>
+            <div class="dir">🎬 Jarosław Żamojda</div>
+            <p>"Biedrona", "Cichy" i "Cobra" to dziewiętnastoletni młodzieńcy, którzy mają wszystko, lecz chcą jeszcze więcej. Są przemytnikami pracującymi dla "Czarnego" - szefa szczecińskiego gangu przemytników. Niespodziewanie niejaki Chmielewski, najbogatszy człowiek w Szczecinie i były szef "Czarnego", rezygnuje z nielegalnych interesów. Kończą się dobre "układy" z celnikami. Chłopcy decydują się, że dalej będą sobie radzić sami. Aby nadal prowadzić "interesy", muszą jednak zatrudnić kogoś z "czystym" paszportem. Wybór pada na Roberta - klasowego prymusa.</p>
+            <div class="dir">Obsada: Piotr Szwedes, Jarosław Jakimowicz, Jan Nowicki</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/30bede642220b13f4636646829a0f3c6.jpg" loading="lazy">
+        <div class="info">
+            <h2>Najmro <span>(2021)</span></h2>
+            <div class="orig">Najmro</div>
+            <div class="meta">
+                ⏱ 94 min |
+
+                🎭 Komedia, Kryminał, Akcja
+            </div>
+            <div class="dir">🎬 Mateusz Rakowicz</div>
+            <p>Słynny bandyta znany z licznych ucieczek z więzienia chce zacząć nowe życie, gdy znajduje sobie nową dziewczynę.</p>
+            <div class="dir">Obsada: Dawid Ogrodnik, Robert Więckiewicz, Jakub Gierszał</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/7c42173c9518f480f5fcdcb2e1e9c92b.jpg" loading="lazy">
+        <div class="info">
+            <h2>Niebezpieczni dżentelmeni <span>(2023)</span></h2>
+            <div class="orig">Niebezpieczni dżentelmeni</div>
+            <div class="meta">
+                ⏱ 103 min |
+
+                🎭 Komedia, Kryminał, Historyczny
+            </div>
+            <div class="dir">🎬 Maciej Kawalski</div>
+            <p>Tadeusz Boy-Żeleński, Witkacy, Joseph Conrad i Bronisław Malinowski, cztery znakomitości zakopiańskiej bohemy, budzą się po mocno zakrapianej, całonocnej imprezie. Głowy pękają im od kaca, nikt nic nie pamięta, a sytuacji nie poprawia znalezienie na podłodze zwłok nieznanego mężczyzny.</p>
+            <div class="dir">Obsada: Tomasz Kot, Marcin Dorociński, Andrzej Seweryn</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/651cdcd59855b4c6d4870066498cb3f8.jpg" loading="lazy">
+        <div class="info">
+            <h2>Ogniem i mieczem <span>(1999)</span></h2>
+            <div class="orig">Ogniem i mieczem</div>
+            <div class="meta">
+                ⏱ 174 min |
+
+                🎭 Wojenny, Romans, Dramat
+            </div>
+            <div class="dir">🎬 Jerzy Hoffman</div>
+            <p>Stepy Ukrainy i ziemie koronne Rzeczypospolitej w połowie burzliwego XVII stulecia. Jan Skrzetuski, młody poseł księcia Wiśniowieckiego, w drodze powrotnej z Krymu ratuje życie samemu Chmielnickiemu. Wkrótce potem pomaga wydostać się z opresji kniahini Kurcewiczowej i jej pięknej bratanicy. Z wzajemnością zakochuje się w Helenie, przyrzeczonej atamanowi kozackiemu Bohunowi. Wrą serca! Wrą też Dzikie Pola! Zbliża się wojna Kozaczyzny z Rzeczypospolitą...</p>
+            <div class="dir">Obsada: Izabella Scorupco, Александр Домогаров, Michał Żebrowski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/c19e9a3c800c6467e5c58b2f4d9f2b07.jpg" loading="lazy">
+        <div class="info">
+            <h2>Operacja Samum <span>(1999)</span></h2>
+            <div class="orig">Operacja Samum</div>
+            <div class="meta">
+                ⏱ 87 min |
+
+                🎭 Akcja
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Józef Mayer, kiedyś as polskiego wywiadu postanawia ratować aresztowanego i uwięzionego w Iraku syna. Rozpoczyna działania na własną rękę i wyrusza w bardzo ryzykowną podróż. Nie zdaje sobie sprawy, że uwolnienie syna nie będzie jego jedyną misją. Byli szefowie, za jego plecami knują spisek. Chcą wykorzystać Mayera jako przynętę na irackie służby bezpieczeństwa. Jego prywatna akcja ma odwrócić uwagę i zmylić czujność tajnej policji Saddama Hussaina. Polacy mają w tym czasie do wykonania bardzo ważne, niebezpieczne i politycznie delikatne zadanie - muszą wyprowadzić z Iraku amerykańskich szpiegów.</p>
+            <div class="dir">Obsada: Marek Kondrat, Bogusław Linda, Olaf Lubaszenko</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/e8acc09ff8af77766c495eb0348e4c16.jpg" loading="lazy">
+        <div class="info">
+            <h2>Pan Tadeusz <span>(1999)</span></h2>
+            <div class="orig">Pan Tadeusz</div>
+            <div class="meta">
+                ⏱ 148 min |
+
+                🎭 Dramat, Romans, Historyczny
+            </div>
+            <div class="dir">🎬 Andrzej Wajda</div>
+            <p>Jest rok 1811. Tadeusz Soplica wraca po ukończeniu nauk do rodzinnego dworku w Soplicowe, na Litwie. Gospodarzem posiadłości jest stryj i opiekun młodzieńca, Sędzia. Wydaje się, że dom jest zupełnie pusty, jego mieszkańcy wybrali się do pobliskiego lasu. Zwiedzając stare zakamarki, Tadeusz trafia do dawnego pokoju dziecinnego, w którym spotyka Zosię. Świeżość i uroda dziewczyny podbijają serce młodzieńca.</p>
+            <div class="dir">Obsada: Bogusław Linda, Daniel Olbrychski, Grażyna Szapołowska</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/292634b9c9789db84309bfe438c93352.jpg" loading="lazy">
+        <div class="info">
+            <h2>Pitbull. Ostatni pies <span>(2018)</span></h2>
+            <div class="orig">Pitbull. Ostatni pies</div>
+            <div class="meta">
+                ⏱ 119 min |
+
+                🎭 Akcja, Kryminał
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Kiedy ginie Soczek, partner Majamiego, policjanci z wydziału terroru rozpoczynają dochodzenie. Schwytanie sprawcy uważają nie tylko za swój obowiązek, ale też punkt honoru. Niestety, wydział jest przetrzebiony zmianami organizacyjnymi i zwolnieniami. W tej sytuacji, aby stawić czoła gangsterom, stołeczny komendant ściąga do Warszawy rozproszonych po prowincji, doświadczonych policjantów. W stolicy pojawiają się Despero, Metyl oraz – prosto z Waszyngtonu – Nielat, zwany obecnie Quantico. Tymczasem w walce o dominację nad miastem, toczonej między gangami z Pruszkowa i Wołomina, pojawia się trzeci, znaczący gracz – Czarna Wdowa...</p>
+            <div class="dir">Obsada: Marcin Dorociński, Krzysztof Stroiński, Dorota Rabczewska</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/94d53f874baaf32154b306e1286a6dd9.jpg" loading="lazy">
+        <div class="info">
+            <h2>Piłkarski poker <span>(1989)</span></h2>
+            <div class="orig">Piłkarski poker</div>
+            <div class="meta">
+                ⏱ 103 min |
+
+                🎭 Komedia, Dramat
+            </div>
+            <div class="dir">🎬 Janusz Zaorski</div>
+            <p>Laguna był kiedyś wspaniałym piłkarzem, którego karierę przerwała kontuzja. Wysoką pozycję sędziego międzynarodowego zdobywał latami. Widzi panujące wokół układy, manipulacje, łapownictwo. Teraz zdesperowany postanawia urządzić niezwykłe ukoronowanie kariery: chce doprowadzić do tzw. niedzieli cudów czyli "wydrukować" ostatnią kolejkę rozgrywek - pobierając od zainteresowanych klubów solidne łapówki i tak pokierować meczami by wyniki ułożyły się w ustawionym przez niego porządku.</p>
+            <div class="dir">Obsada: Janusz Gajos, Małgorzata Pieczyńska, Marian Opania</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/22ce8f183bb215876a76b120a52cfe16.jpg" loading="lazy">
+        <div class="info">
+            <h2>Poniedziałek <span>(1999)</span></h2>
+            <div class="orig">Poniedziałek</div>
+            <div class="meta">
+                ⏱ 91 min |
+
+                🎭 Dramat, Akcja
+            </div>
+            <div class="dir">🎬 Witold Adamek</div>
+            <p>W prowincjonalnym miasteczku na Śląsku Maniek rozpoczyna pracę w podupadającej hurtowni. Jego szef zalega z wypłatą. W zamian za gotówkę daje Mańkowi notes, w którym znajduje się lista dłużników. Obiecuje mu, że to co uda mu się od nich uzyskać może zatrzymać dla siebie. Maniek razem ze swoim kolegą Dawidem, rozpoczynają "polowanie" na dłużników. Na początku nie idzie im najlepiej. Ostatecznie docierają do mężczyzny, który za pieniądze pożyczone od hurtownika kupił synowi mieszkanie. Najpierw przyciskają do muru dłużnika, a potem nachodzą jego syna, Romka.</p>
+            <div class="dir">Obsada: Bolec, Paweł Kukiz, Michał Gadomski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/a62648036a971beb3024890b9271ef3b.jpg" loading="lazy">
+        <div class="info">
+            <h2>Poranek Kojota <span>(2001)</span></h2>
+            <div class="orig">Poranek Kojota</div>
+            <div class="meta">
+                ⏱ 92 min |
+
+                🎭 Akcja, Komedia, Kryminał
+            </div>
+            <div class="dir">🎬 Olaf Lubaszenko</div>
+            <p>Kojot ma trudne życie. Wszędzie czyhają na niego pułapki, a kiedy już w którąś wpadnie, gotów jest nawet odgryźć sobie łapę, by wydostać się na wolność. W podobnej sytuacji znajduje się Kuba, młody, niespełniony rysownik komiksów, który zakochuje się w znanej piosenkarce Noemi, powiązanej ze światem gangsterskim. W ten sposób naraża się jej ojczymowi, który dybie na jego życie.</p>
+            <div class="dir">Obsada: Karolina Rosińska, Janusz Józefowicz, Maciej Stuhr</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/20dc467f778991cd8e9cb3b32ce19094.jpg" loading="lazy">
+        <div class="info">
+            <h2>Psy <span>(1992)</span></h2>
+            <div class="orig">Psy</div>
+            <div class="meta">
+                ⏱ 105 min |
+
+                🎭 Kryminał, Thriller, Dramat
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Grupa funkcjonariuszy Służby Bezpieczeństwa zostaje po weryfikacji przeniesiona do policji i rozpoczyna walkę ze zorganizowaną grupą groźnych przestępców. Główny bohater, Franz, z wykształcenia prawnik, swoją "karierę" w SB i stabilną pozycję w resorcie zawdzięczał małżeństwu z córką byłego wiceministra MSW, która go porzuciła. W trakcie jednej z akcji trzech kolegów Franza zostaje zabitych. Postanawia się zemścić...</p>
+            <div class="dir">Obsada: Bogusław Linda, Marek Kondrat, Cezary Pazura</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/c6a342ad06cdd76bd6ea4a603d0b7212.jpg" loading="lazy">
+        <div class="info">
+            <h2>Psy 2. Ostatnia krew <span>(1994)</span></h2>
+            <div class="orig">Psy 2. Ostatnia krew</div>
+            <div class="meta">
+                ⏱ 98 min |
+
+                🎭 Kryminał, Thriller, Dramat
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Zwolniony z więzienia Franz Maurer spotyka Radosława Wolfa, handlarza bronią, który wrócił do Polski z wojny w byłej Jugosławii. Ten kontaktuje go z amerykańskim dyplomatą Williamem, który okazuje się szefem gangu przemytników broni. William proponuje Franzowi pracę zlecając mu odebranie długu od rosyjskiej mafii. Wolf, Mauer i "Nowy" ryzykując życie odzyskują pieniądze, za które William kupuje broń z nadzieją przemycenia jej do Sarajewa. Franz powiadamia policję o planach przemytu i staje do ostatecznej rozprawy z Williamem, który nie cofnie się przed niczym, by osiągnąć zamierzony cel.</p>
+            <div class="dir">Obsada: Bogusław Linda, Cezary Pazura, Artur Żmijewski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/1c25092eca4b94232e5aa29bb6fe2810.jpg" loading="lazy">
+        <div class="info">
+            <h2>Psy 3: W imię zasad <span>(2020)</span></h2>
+            <div class="orig">Psy 3: W imię zasad</div>
+            <div class="meta">
+                ⏱ 125 min |
+
+                🎭 Akcja, Kryminał
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Po 25 latach odsiadki Franz Maurer wychodzi z więzienia i wkracza w nową Polskę, w której nic nie jest takie, jak zapamiętał. Kto i co czeka na człowieka, który przez ostatnie ćwierć wieku… nie robił nic? Jak odnajdzie się w świecie, w którym dawne zasady i lojalność przestały obowiązywać? Tego dowiemy się, gdy los ponownie połączy Franza i "Nowego". Ich spotkanie zmieni wszystko.</p>
+            <div class="dir">Obsada: Bogusław Linda, Marcin Dorociński, Cezary Pazura</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/d8c9447f7bdc664c9813ef3362ddaab9.jpg" loading="lazy">
+        <div class="info">
+            <h2>Quo Vadis <span>(2001)</span></h2>
+            <div class="orig">Quo Vadis</div>
+            <div class="meta">
+                ⏱ 134 min |
+
+                🎭 Dramat, Historyczny
+            </div>
+            <div class="dir">🎬 Jerzy Kawalerowicz</div>
+            <p>Cesarstwem Rzymskim rządzi Neron. 30 lat wcześniej w Judei ukrzyżowany został Jezus. Jego wyznawców ciągle przybywa. Wielu mieszka w Rzymie. Chrystus zdobywa dusze zwłaszcza biedoty, ale chrześcijanami zostają też patrycjusze. Marek Winicjusz, który wrócił właśnie z wojny, zwierza się wujowi, Petroniuszowi, że zakochał się w pięknej Ligii, przetrzymywanej jako zakładniczka. Dziewczyna mieszka w domu Plaucjusza Aulusa. Pragnąc pomóc zakochanemu Winicjuszowi zdobyć wybrankę, Petroniusz obmyśla plan uprowadzenia dziewczyny z domu opiekunów.</p>
+            <div class="dir">Obsada: Paweł Deląg, Magdalena Mielcarz, Bogusław Linda</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/82a035957f51e07868714dfd67ed0ace.jpg" loading="lazy">
+        <div class="info">
+            <h2>Reich <span>(2001)</span></h2>
+            <div class="orig">Reich</div>
+            <div class="meta">
+                ⏱ 89 min |
+
+                🎭 Akcja
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Alex jest zawodowym mordercą. Kiedyś służył w Legii Cudzoziemskiej i zabijał na zlecenie. Ma dosyć tej roboty i chce wrócić do Polski, z której przed laty uciekł. Razem z nim przybywa do ojczyzny kolega po fachu - Andre. Mężczyźni mają odzyskać kokainę zagarniętą przez polską mafię i ukarać winnych. Dla obu przyjazd do kraju to powrót w rodzinne strony. Pojawiają się sentymenty, na jakie nie ma zazwyczaj miejsca w ich profesji. Tymczasem tuż po przyjeździe obaj popadają w konflikt z sopockimi gangsterami.</p>
+            <div class="dir">Obsada: Bogusław Linda, Mirosław Baka, Aleksandra Nieśpielak</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/555e65ae267c5474fbde794f96e865df.jpg" loading="lazy">
+        <div class="info">
+            <h2>Sara <span>(1997)</span></h2>
+            <div class="orig">Sara</div>
+            <div class="meta">
+                ⏱ 107 min |
+
+                🎭 Akcja, Romans
+            </div>
+            <div class="dir">🎬 Maciej Ślesicki</div>
+            <p>Sara ma szesnaście lat. Jej ojciec, bogaty gangster, ma wielu wrogów, poszukuje więc człowieka, który ją ochroni. Nikt nie nadaje się do tej roboty lepiej niż Leon - doskonale wyszkolony były komandos. Ojciec Sary ustala jasne reguły gry: ten, kto tknie jego córkę, jest trupem, dotyczy to także Leona. Jednak nie wszystko można uregulować umową, między Sarą i Leonem rodzi się miłość, o której jej ojciec nie może się dowiedzieć. Dla Leona byłby to wyrok śmierci.</p>
+            <div class="dir">Obsada: Bogusław Linda, Agnieszka Włodarczyk, Cezary Pazura</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/885bdb95dc1a26b4ca895144edbb89ca.jpg" loading="lazy">
+        <div class="info">
+            <h2>Seksmisja (1983) <span>(1983)</span></h2>
+            <div class="orig"></div>
+            <div class="meta">
+                ⏱ 116 min |
+
+                🎭 
+            </div>
+            <div class="dir">🎬 </div>
+            <p></p>
+            <div class="dir">Obsada: </div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/5c6d9ecc221e187ae8cd320dafb6e046.jpg" loading="lazy">
+        <div class="info">
+            <h2>Stacja <span>(2001)</span></h2>
+            <div class="orig">Stacja</div>
+            <div class="meta">
+                ⏱ 96 min |
+
+                🎭 Kryminał, Dramat, Akcja
+            </div>
+            <div class="dir">🎬 Piotr Wereśniak</div>
+            <p>Bardzo mroźny, zimowy dzień. Na maleńką stacje benzynową w Kotlinie Kłodzkiej podjeżdża luksusowe Audi. Właściciel prosi o zatankowanie, sam odchodzi od samochodu. Po chwili pracownicy stacji znajdują go rannego. Okazuje się, że mężczyzna jest płatnym mordercą, który zabił bossa jednej z mafii. Teraz w ślad za nim ruszyli jej żołnierze. Wydarzenia zaczynają przybierać nieoczekiwany obrót.</p>
+            <div class="dir">Obsada: Bogusław Linda, Zbigniew Zamachowski, Bartosz Obuchowicz</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/29c7d0d1b8ec01ff386f9201cfdc56bd.jpg" loading="lazy">
+        <div class="info">
+            <h2>Stara baśń. Kiedy Słońce było bogiem <span>(2003)</span></h2>
+            <div class="orig">Stara baśń. Kiedy Słońce było bogiem</div>
+            <div class="meta">
+                ⏱ 102 min |
+
+                🎭 Dramat, Przygodowy, Historyczny
+            </div>
+            <div class="dir">🎬 Jerzy Hoffman</div>
+            <p>Akcja filmu rozgrywa się na sto lat przed przyjęciem chrztu przez Polskę. "Stara basń" przenosi widza w świat magii i pogańskich guseł, w którym bogowie biorą czynny udział w życiu ludzi. W krainie Polan panuje okrutny książę Popiel, którego według legendy zjadły myszy. Poprzez intrygi i zbrodnie pragnie zapewnić sukcesję swemu synowi, co wywołuje bunt ludu. Popiel wzywa na pomoc Wikingów. Ziemowit Piastowic, Młody myśliwy i wojownik, zakochuje się w córce bogatego kmiecia Wisza, lecz piękna Dziwa jest przeznaczona bogom. Losy bohaterów przeplatają się w odwiecznej walce dobra ze złem i w ludzkich namiętnościach: miłości, nienawiści, żądzy władzy.</p>
+            <div class="dir">Obsada: Daniel Olbrychski, Michał Żebrowski, Богдан Ступка</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/b18f632a5db0bee5558a8ee6772c2100.jpg" loading="lazy">
+        <div class="info">
+            <h2>Superprodukcja <span>(2002)</span></h2>
+            <div class="orig">Superprodukcja</div>
+            <div class="meta">
+                ⏱ 90 min |
+
+                🎭 Komedia
+            </div>
+            <div class="dir">🎬 Juliusz Machulski</div>
+            <p>Przemądrzały krytyk filmowy Yanek Drzazga znany jest z ostrych recenzji, w których bezlitośnie wytyka wady polskiego filmu. Powiązany z mafią biznesmen Jędrzej Koniecpolski proponuje Yankowi napisanie scenariusza filmu, w którym główną rolę miałaby zagrać jego narzeczona. Oferta jest kusząca, zwłaszcza ze względu na przewidywane honorarium, ale jej realizacja jest trudna. Wymagający zleceniodawca odrzuca kolejne propozycje Yanka. W końcu krytyk postanawia poprosić o pomoc redakcyjną koleżankę, Marysię Melską.</p>
+            <div class="dir">Obsada: Rafał Królikowski, Anna Przybylska, Piotr Fronczewski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/0d3cad59f2729b933fe5281d4c9c0895.jpg" loading="lazy">
+        <div class="info">
+            <h2>Sęp <span>(2013)</span></h2>
+            <div class="orig">Sęp</div>
+            <div class="meta">
+                ⏱ 127 min |
+
+                🎭 Akcja, Thriller
+            </div>
+            <div class="dir">🎬 Eugeniusz Korin</div>
+            <p>W centrum Europy zaczynają znikać ludzie. Śledztwo trafia w ręce Sępa – policjanta, który wydaje się pozbawiony uczuć. Kiedy pozna Nataszę, da się uwikłać w niebezpieczną grę pełną namiętności i niedopowiedzeń.</p>
+            <div class="dir">Obsada: Michał Żebrowski, Daniel Olbrychski, Anna Przybylska</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/654880e1c0898b2305b49ca37b37e5eb.jpg" loading="lazy">
+        <div class="info">
+            <h2>Testosteron PL DVDRiP <span>()</span></h2>
+            <div class="orig"></div>
+            <div class="meta">
+                ⏱ 54 min |
+
+                🎭 
+            </div>
+            <div class="dir">🎬 </div>
+            <p></p>
+            <div class="dir">Obsada: </div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/6871278f2d84e167f32734678cd4c6c9.jpg" loading="lazy">
+        <div class="info">
+            <h2>Trójkąt Bermudzki (1987) <span>(1987)</span></h2>
+            <div class="orig"></div>
+            <div class="meta">
+                ⏱ 90 min |
+
+                🎭 
+            </div>
+            <div class="dir">🎬 </div>
+            <p></p>
+            <div class="dir">Obsada: </div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/0ed4bc607d10e44c645cefa9af2a7716.jpg" loading="lazy">
+        <div class="info">
+            <h2>Twój Vincent <span>(2017)</span></h2>
+            <div class="orig">Loving Vincent</div>
+            <div class="meta">
+                ⏱ 90 min |
+
+                🎭 Animacja, Dramat, Historyczny
+            </div>
+            <div class="dir">🎬 Hugh Welchman, DK Welchman</div>
+            <p>Historia życia i śmierci Vincenta van Gogha, jednego z najsłynniejszych malarzy wszech czasów, opowiedziana przez bohaterów jego obrazów oraz symbole pojawiające się na płótnach artysty. Pierwszy film animowany klatka po klatce namalowany techniką malarstwa olejnego.</p>
+            <div class="dir">Obsada: Douglas Booth, Robert Gulaczyk, Eleanor Tomlinson</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/60462e014b3ad313dab5d8af5c85a92f.jpg" loading="lazy">
+        <div class="info">
+            <h2>Układ zamknięty <span>(2013)</span></h2>
+            <div class="orig">Układ zamknięty</div>
+            <div class="meta">
+                ⏱ 111 min |
+
+                🎭 Dramat, Kryminał
+            </div>
+            <div class="dir">🎬 Ryszard Bugajski</div>
+            <p>Oparta na prawdziwych wydarzeniach historia trzech właścicieli świetnie prosperującej spółki, którzy - wskutek zmowy skorumpowanych urzędników: prokuratora i naczelnika urzędu skarbowego - zostają pokazowo zatrzymani pod zarzutem działania w zorganizowanej grupie przestępczej i prania brudnych pieniędzy.  Inspiracją dla scenarzystów filmu była prawdziwa historia biznesmenów, zmagających się z zarzutami stawianymi przez prokuraturę oraz urząd skarbowy. Wszyscy trafili do aresztu, a ich firmę doprowadzono do upadku. Sprawy prowadzone przeciwko nim zostały po latach umorzone z powodu braku znamion przestępstwa, a przedsiębiorcy otrzymali symboliczne zadośćuczynienia.</p>
+            <div class="dir">Obsada: Janusz Gajos, Kazimierz Kaczor, Wojciech Żołądkowicz</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/d9e5bd53758c6b3895df455dfed4d139.jpg" loading="lazy">
+        <div class="info">
+            <h2>Vinci <span>(2004)</span></h2>
+            <div class="orig">Vinci</div>
+            <div class="meta">
+                ⏱ 107 min |
+
+                🎭 Kryminał, Komedia
+            </div>
+            <div class="dir">🎬 Juliusz Machulski</div>
+            <p>Po wyjściu z więzienia Cuma, złodziej dzieł sztuki, prosi dawnego wspólnika o pomoc w kradzieży bezcennego obrazu — problem w tym, że jego przyjaciel pracuje teraz dla policji.</p>
+            <div class="dir">Obsada: Robert Więckiewicz, Borys Szyc, Marcin Dorociński</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/69fb49e1ded6fe6520449644ff838a32.jpg" loading="lazy">
+        <div class="info">
+            <h2>Wiedźmin <span>(2001)</span></h2>
+            <div class="orig">Wiedźmin</div>
+            <div class="meta">
+                ⏱ 128 min |
+
+                🎭 Przygodowy, Fantasy
+            </div>
+            <div class="dir">🎬 Marek Brodzki</div>
+            <p>Wiedźmin Geralt ratuje życie władczyni Cintry Calanthe, i jej córce Pavetcie, a królowa z wdzięczności zaprasza go na swój dwór. Geralt bierze udział w uczcie, w czasie której ma zostać postanowiony ożenek Pavetty. Uroczystość zostaje przerwana przez rycerza zwącego siebie Jeżem. Domaga się on ręki księżniczki, powołując się na stare Prawo Niespodzianki. Gdy Jeż, dziękując Geraltowi za uratowanie życia, oferuje mu wszystko, czego ten sobie zażyczy, wiedźmin korzysta z tego prawa. W ten sposób swoje losy wiąże z Ciri córką Pavetty i Jeża.</p>
+            <div class="dir">Obsada: Michał Żebrowski, Zbigniew Zamachowski, Maciej Kozłowski</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/c69e6c1df36e57511956985862f96c70.jpg" loading="lazy">
+        <div class="info">
+            <h2>Wielki Szu <span>(1983)</span></h2>
+            <div class="orig">Wielki Szu</div>
+            <div class="meta">
+                ⏱ 96 min |
+
+                🎭 Dramat
+            </div>
+            <div class="dir">🎬 Sylwester Chęciński</div>
+            <p>Polska lat 70. XX wieku. Szuler, zwany Wielkim Szu, wychodzi na wolność po pięciu latach pobytu w więzieniu. Żona, nie wierząc, by mógł się zmienić, proponuje mu rozwód i podział pokaźnego majątku. W poszukiwaniu spokojnej przystani Szu dociera do miasteczka, w którym chce wziąć udział w licytacji domu. Taksówkarz zawozi go do mistrza ceremonii, miejscowego potentata Mikuna. Jurek, dla którego poker stanowi życiową pasję, długo prosi mistrza, by zechciał zdradzić mu swoje sekrety. Ten w końcu ulega namowom.</p>
+            <div class="dir">Obsada: Jan Nowicki, Andrzej Pieczyński, Dorota Pomykała</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/20ccd0bf37c99c9610c9901fcd0c0cd2.jpg" loading="lazy">
+        <div class="info">
+            <h2>Wołyń <span>(2016)</span></h2>
+            <div class="orig">Wołyń</div>
+            <div class="meta">
+                ⏱ 148 min |
+
+                🎭 Wojenny, Dramat, Historyczny
+            </div>
+            <div class="dir">🎬 Wojtek Smarzowski</div>
+            <p>Jest lato 1939 roku. Zosia to młoda Polka, bezgranicznie zakochana w Ukraińcu Petro. Ich wielka miłość zostaje wystawiona na próbę, gdy ojciec dziewczyny postanawia wydać ją za majętnego wdowca, Skibę. Zaraz po ślubie zrozpaczona Zosia zostaje sama z dziećmi męża powołanego na front. Tymczasem między mieszkającymi obok siebie Polakami, Ukraińcami i Żydami dochodzi do coraz liczniejszych aktów przemocy. Dziewczyna staje się uczestniczką i świadkiem tragicznych wydarzeń, których kulminacją będzie rzeź dokonana na ludności polskiej przez bezwzględnych oprawców z UPA oraz polskie akcje samoobronne.</p>
+            <div class="dir">Obsada: Michalina Łabacz, Arkadiusz Jakubik, Adrian Zaremba</div>
+        </div>
+    </div>
+    
+    <div class="movie">
+        <img src="posters/c7dcb601d56e77479ff196e7197deda1.jpg" loading="lazy">
+        <div class="info">
+            <h2>Zamach na papieża <span>(2025)</span></h2>
+            <div class="orig">Zamach na papieża</div>
+            <div class="meta">
+                ⏱ 122 min |
+
+                🎭 Thriller, Akcja, Historyczny
+            </div>
+            <div class="dir">🎬 Władysław Pasikowski</div>
+            <p>Rok 1981. Kreml wydaje rozkaz: zlikwidować Jana Pawła II. Konstanty „Bruno” Brusicki – były snajper i legenda wywiadu – zostaje zmuszony do udziału w tajnej operacji zamachu na papieża. Jego zadaniem jest zatuszowanie śladów oraz eliminacja zamachowca – Alego Agcy. Wciągnięty w szpiegowską intrygę i bezwzględną walkę o wpływy, Bruno trafia w sam środek kulis zamachu, które do dziś budzą wiele pytań.</p>
+            <div class="dir">Obsada: Bogusław Linda, Karolina Gruszka, Ireneusz Czop</div>
+        </div>
+    </div>
+    
+
+</body>
+</html>
